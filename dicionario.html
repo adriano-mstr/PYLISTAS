@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Status do Personagem</h1>
+
+<p>Adicione um novo personagem:</p>
+
+<form method="POST" action="/personagem">
+    <input type="text" name="chave" placeholder="nome" required>
+    <input type="text" name="valor" placeholder="classe" required>
+    <input type="number" name="nivel" placeholder="nivel" required>
+    <input type="text" name="forca" placeholder="forca" required>
+    <input type="text" name="agilidade" placeholder="agilidade" required><br>
+    <label for="tipo">Escolha o estilo do avatar:</label>
+    <select name="tipo" required>
+        <option value="open-peeps">Desenho (Recomendado)</option>
+        <option value="adventurer" selected> Aventureiro </option>
+        <option value="bottts">Robô</option>
+        <option value="pixel-art">Pixel-art</option>
+    </select>
+    <button type="submit">Adicionar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Imagem</th>
+            <th>Nome</th>
+            <th>Classe</th>
+            <th>Nível</th>
+            <th>Força</th>
+            <th>Agilidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in status %}
+        <tr>
+            <td><img src='https://api.dicebear.com/9.x/{{p.tipo}}/svg?seed={{ p.nome }}'
+                    style="width: 50px; height: 50px; border-radius: 50%; background: #e0e0e0;"></td>
+            <td><strong>{{ p.nome }}</strong></td>
+            <td>{{ p.classe }}</td>
+            <td>{{ p.nivel }}</td>
+            <td>{{ p.forca }}</td>
+            <td>{{ p.agilidade }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
