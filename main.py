@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 import random
 import requests
-
 app = Flask(__name__)
 personagens = []
 itens = []
@@ -66,11 +65,52 @@ def randitem():
             return redirect(url_for('inventario'))
     return render_template('vetor.html', status=itens)
 @app.route('/search', methods=['GET', 'POST'])
-def inventario():
+def search():
+    itenspesquisa=[]
+    dic=[]
     if request.method == 'POST':
-        itens.append(request.form.get('valor'))
+        
+        valor = request.form.get('valor')
+        for item in itens:
+            if valor.lower() in str(item).lower():
+                itenspesquisa.append(item)
+        tipo = request.form.get('tipo') or True
+        nome = request.form.get('chave') or True
+        classe = request.form.get('valor') or True
+        nivel = request.form.get('nivel') or True
+        forca = request.form.get('forca') or True
+        agilidade = request.form.get('agilidade') or True
+        for val in personagens:
+            vtipo = val['tipo']
+            vnome = val['nome']
+            vclasse = val['classe']
+            vnivel = val['nivel']
+            vforca = val['forca']
+            vagilidade = val['agilidade']
+            if tipo == vtipo and tipo and nome ==vnome and nome and classe == vclasse and classe and nivel ==vnivel and nivel and forca == vforca and forca and agilidade ==vagilidade and agilidade: 
+                dic.append(val)
+        return render_template('pesquisa.html', status=itenspesquisa, dicionario=dic)
+
+    return render_template('pesquisa.html', status=itens, dicionario=personagens)
+
+@app.route('/search/all', methods=['GET', 'POST'])
+def all():
+    if request.method == 'POST':
+        
         return redirect(url_for('search'))
-    return render_template('pesquisa.html', status=itens)
+    return render_template('pesquisa.html', status=itens, dicionario=personagens)
 
 if __name__ == '__main__':
     app.run(debug=True)
+
+
+
+
+
+
+
+
+
+
+
+#67 = aura

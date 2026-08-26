@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Itens do Inventário</h1>
+<form method="POST" action="/search">
+    <input type="text" name="chave" placeholder="nome">
+    <input type="text" name="valor" placeholder="classe/valor (se for item)">
+    <input type="number" name="nivel" placeholder="nivel">
+    <input type="text" name="forca" placeholder="forca">
+    <input type="text" name="agilidade" placeholder="agilidade">
+    <br>
+    <button type="submit">Pesquisar</button>
+</form>
+<form method="POST" action="/search/all">
+    <button type="submit">Exibir todos</button>
+</form>
+<p>Lista de itens:</p>
+<ul>
+    {% for item in status %}
+    <li>{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<table>
+    <thead>
+        <tr>
+            <th>Imagem</th>
+            <th>Nome</th>
+            <th>Classe</th>
+            <th>Nível</th>
+            <th>Força</th>
+            <th>Agilidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in dicionario %}
+        <tr>
+            <td><img src='https://api.dicebear.com/9.x/{{p.tipo}}/svg?seed={{ p.nome }}'
+                    style="width: 50px; height: 50px; border-radius: 50%; background: #e0e0e0;"></td>
+            <td><strong>{{ p.nome }}</strong></td>
+            <td>{{ p.classe }}</td>
+            <td>{{ p.nivel }}</td>
+            <td>{{ p.forca }}</td>
+            <td>{{ p.agilidade }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
