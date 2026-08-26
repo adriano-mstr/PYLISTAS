@@ -65,5 +65,12 @@ def randitem():
                 itens.append(item['name'])
             return redirect(url_for('inventario'))
     return render_template('vetor.html', status=itens)
+@app.route('/search', methods=['GET', 'POST'])
+def inventario():
+    if request.method == 'POST':
+        itens.append(request.form.get('valor'))
+        return redirect(url_for('search'))
+    return render_template('pesquisa.html', status=itens)
+
 if __name__ == '__main__':
     app.run(debug=True)
